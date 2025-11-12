@@ -142,10 +142,15 @@ class _ContactUsWidgetState extends State<ContactUsWidget> {
                 ),
                 FFButtonWidget(
                   onPressed: () async {
-                    await launchUrl(Uri(
-                      scheme: 'mailto',
-                      path: '',
-                    ));
+                    if (isiOS) {
+                      await launchUrl(Uri.parse(
+                          "sms:${''}&body=${Uri.encodeComponent('')}"));
+                    } else {
+                      await launchUrl(Uri(
+                        scheme: 'sms',
+                        path: '',
+                      ));
+                    }
                   },
                   text: FFLocalizations.of(context).getText(
                     'fqumje2h' /* Email */,
@@ -224,8 +229,8 @@ class _ContactUsWidgetState extends State<ContactUsWidget> {
                   ),
                 ),
                 FFButtonWidget(
-                  onPressed: () {
-                    print('Button pressed ...');
+                  onPressed: () async {
+                    await launchURL('https://king031204.github.io/Emplorum/');
                   },
                   text: FFLocalizations.of(context).getText(
                     'hlbhe0rf' /* Website */,
