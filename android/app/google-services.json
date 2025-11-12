@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "621029029066",
+    "project_id": "emplorum-618map",
+    "storage_bucket": "emplorum-618map.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:621029029066:android:230496668b0fce66b6f033",
+        "android_client_info": {
+          "package_name": "com.mycompany.emplorum"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfLLCXla1jlIwKWWuyMc0Y2FF_XJxZjn4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
