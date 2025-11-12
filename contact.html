@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Zinoju Skills NPO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping logo-icon"></i>
+                <h1>Zinoju Skills</h1>
+            </div>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="registration.html">Register</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <!-- Authentication Links -->
+                    <li id="auth-links">
+                        <a href="login.html" id="login-link">Sign In</a>
+                        <a href="signup.html" id="signup-link">Sign Up</a>
+                        <a href="#" id="logout-link" style="display: none;">Logout</a>
+                        <a href="account.html" id="account-link" style="display: none;">My Account</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'); height: 50vh;">
+        <div class="hero-content">
+            <h2>Contact Us</h2>
+            <p>Get in touch to learn more or get involved</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section>
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Get In Touch</h3>
+                    <p>We're always looking for partners, volunteers, and supporters to help us expand our impact. Whether you're interested in enrolling in our programs, volunteering your time, or supporting our mission financially, we'd love to hear from you.</p>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">Contact Information</h4>
+                        <p><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary);"></i> +27 31 012 5094</p>
+                        <p><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary);"></i> zkhaloli@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary);"></i> Office 3A, 169 King Dinuzulu Road, Durban North, South Africa</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="contact-form">
+                        <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Inquire</h3>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name *</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Your Inquiry *</label>
+                                <textarea id="message" rows="5" required placeholder="Please let us know how we can help you..."></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="programs">
+        <div class="container">
+            <h2 class="section-title">Visit Our Center</h2>
+            <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.862120850882!2d31.01821531511436!3d-29.99999928189522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ef7a7d89d5c17e9%3A0x6d7c8b3c5e0b5e5e!2sEthekwini%2C%20South%20Africa!5e0!3m2!1sen!2sus!4v1633024961234!5m2!1sen!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Zinoju Skills</h3>
+                <p>Empowering youth through skills training and development programs to combat unemployment and build sustainable livelihoods.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/zinojutradingcc/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/zinojutradingcc?igsh=MzVvdzlybWp3dDZ6"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@zinojutradingcc?_r=1&_t=ZS-910MFWtSKxg"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone"></i> +27 31 012 5094</p>
+                <p><i class="fas fa-envelope"></i> zkhaloli@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Office 3A, 169 King Dinuzulu Road, Durban North, South Africa</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Programs</a>
+                <a href="registration.html">Register</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Zinoju Skills NPO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="auth.js"></script>
+    <script src="script.js"></script>
+    <script type="module">
+        import { auth, onAuthStateChanged, logoutUser } from './auth.js';
+        
+        // Handle authentication state in navigation
+        onAuthStateChanged(auth, (user) => {
+            const loginLink = document.getElementById('login-link');
+            const signupLink = document.getElementById('signup-link');
+            const logoutLink = document.getElementById('logout-link');
+            const accountLink = document.getElementById('account-link');
+            
+            if (user) {
+                // User is signed in
+                if (loginLink) loginLink.style.display = 'none';
+                if (signupLink) signupLink.style.display = 'none';
+                if (logoutLink) logoutLink.style.display = 'block';
+                if (accountLink) accountLink.style.display = 'block';
+            } else {
+                // User is signed out
+                if (loginLink) loginLink.style.display = 'block';
+                if (signupLink) signupLink.style.display = 'block';
+                if (logoutLink) logoutLink.style.display = 'none';
+                if (accountLink) accountLink.style.display = 'none';
+            }
+        });
+        
+        // Logout functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', async function(e) {
+                    e.preventDefault();
+                    await logoutUser();
+                    window.location.reload();
+                });
+            }
+        });
+        
+        // Contact Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

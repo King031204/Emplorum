@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Zinoju Skills NPO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .account-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .user-info h2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .registration-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .registration-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .registration-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .registration-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .delete-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .view-btn {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .view-btn:hover {
+            background-color: #00999c;
+        }
+        
+        .registration-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-under-review {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+        
+        .registration-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .detail-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .detail-value {
+            margin-top: 0.2rem;
+        }
+        
+        .no-registrations {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+        
+        .no-registrations i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        .registration-timeline {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-date {
+            color: var(--gray);
+            min-width: 120px;
+        }
+        
+        .timeline-event {
+            margin-left: 1rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            color: var(--primary);
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .close-modal:hover {
+            color: var(--dark);
+        }
+        
+        .confirmation-modal {
+            text-align: center;
+            max-width: 500px;
+        }
+        
+        .confirmation-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .account-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .registration-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .registration-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .registration-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+                padding: 1.5rem;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping logo-icon"></i>
+                <h1>Zinoju Skills</h1>
+            </div>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="registration.html">Register</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <!-- Authentication Links -->
+                    <li id="auth-links">
+                        <a href="login.html" id="login-link">Sign In</a>
+                        <a href="signup.html" id="signup-link">Sign Up</a>
+                        <a href="#" id="logout-link" style="display: none;">Logout</a>
+                        <a href="account.html" id="account-link" style="display: none;">My Account</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Account Section -->
+    <section>
+        <div class="container">
+            <div id="auth-required" style="display: none;">
+                <div class="auth-required" style="text-align: center; padding: 3rem;">
+                    <h3>Authentication Required</h3>
+                    <p>You need to be logged in to view your account dashboard.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="login.html" class="btn" style="margin-right: 1rem;">Sign In</a>
+                        <a href="signup.html" class="btn" style="background-color: white; color: var(--primary); border: 2px solid var(--primary);">Create Account</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="account-content" style="display: none;">
+                <div class="account-header">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-info">
+                        <h2 id="user-name">User Name</h2>
+                        <p id="user-email">user@example.com</p>
+                    </div>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="registrations">My Applications</div>
+                    <div class="tab" data-tab="profile">Profile</div>
+                </div>
+                
+                <div class="tab-content active" id="registrations-tab">
+                    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3>My Program Applications</h3>
+                        <a href="registration.html" class="btn">New Application</a>
+                    </div>
+                    <div id="registrations-list">
+                        <!-- Registrations will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="profile-tab">
+                    <h3>My Profile</h3>
+                    <div class="registration-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-firstName">First Name</label>
+                                <input type="text" id="profile-firstName" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-lastName">Last Name</label>
+                                <input type="text" id="profile-lastName" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-email">Email Address</label>
+                            <input type="email" id="profile-email" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-phone">Phone Number</label>
+                            <input type="tel" id="profile-phone" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-joined">Member Since</label>
+                            <input type="text" id="profile-joined" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Details Modal -->
+    <div class="modal" id="registration-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Application Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="registration-modal-content">
+                <!-- Registration details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Registration Modal -->
+    <div class="modal" id="edit-registration-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Application</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="edit-registration-form">
+                <div id="edit-registration-content">
+                    <!-- Edit form will be loaded here -->
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="button" class="btn" style="background-color: var(--gray);" id="cancel-edit">Cancel</button>
+                    <button type="submit" class="btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content confirmation-modal">
+            <h3 class="modal-title">Confirm Deletion</h3>
+            <p>Are you sure you want to delete this application? This action cannot be undone.</p>
+            <div class="confirmation-buttons">
+                <button type="button" class="btn" style="background-color: var(--gray);" id="cancel-delete">Cancel</button>
+                <button type="button" class="btn delete-btn" id="confirm-delete">Delete Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Zinoju Skills</h3>
+                <p>Empowering youth through skills training and development programs to combat unemployment and build sustainable livelihoods.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/zinojutradingcc/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/zinojutradingcc?igsh=MzVvdzlybWp3dDZ6"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@zinojutradingcc?_r=1&_t=ZS-910MFWtSKxg"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone"></i> +27 31 012 5094</p>
+                <p><i class="fas fa-envelope"></i> zkhaloli@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Office 3A, 169 King Dinuzulu Road, Durban North, South Africa</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Programs</a>
+                <a href="registration.html">Register</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Zinoju Skills NPO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="auth.js"></script>
+    <script src="script.js"></script>
+    <script type="module">
+        import { auth, onAuthStateChanged, logoutUser, getUserData, getUserRegistrations, getRegistration, updateRegistration, deleteRegistration } from './auth.js';
+        
+        let currentUser = null;
+        let currentRegistrationId = null;
+        
+        // Check authentication state
+        onAuthStateChanged(auth, async (user) => {
+            const authRequired = document.getElementById('auth-required');
+            const accountContent = document.getElementById('account-content');
+            const logoutLink = document.getElementById('logout-link');
+            
+            if (user) {
+                // User is signed in
+                currentUser = user;
+                authRequired.style.display = 'none';
+                accountContent.style.display = 'block';
+                logoutLink.style.display = 'block';
+                
+                // Load user data
+                const userDataResult = await getUserData(user.uid);
+                if (userDataResult.success) {
+                    const userData = userDataResult.userData;
+                    
+                    // Update user info in header
+                    document.getElementById('user-name').textContent = `${userData.firstName} ${userData.lastName}`;
+                    document.getElementById('user-email').textContent = user.email;
+                    
+                    // Update avatar
+                    document.getElementById('user-avatar').textContent = userData.firstName.charAt(0).toUpperCase();
+                    
+                    // Update profile tab
+                    document.getElementById('profile-firstName').value = userData.firstName;
+                    document.getElementById('profile-lastName').value = userData.lastName;
+                    document.getElementById('profile-email').value = user.email;
+                    document.getElementById('profile-phone').value = userData.phone;
+                    document.getElementById('profile-joined').value = new Date(userData.createdAt).toLocaleDateString();
+                }
+                
+                // Load user registrations
+                await loadUserRegistrations(user.uid);
+            } else {
+                // User is signed out
+                currentUser = null;
+                authRequired.style.display = 'block';
+                accountContent.style.display = 'none';
+                logoutLink.style.display = 'none';
+            }
+        });
+        
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab and content
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Logout functionality
+            document.getElementById('logout-link').addEventListener('click', async function(e) {
+                e.preventDefault();
+                await logoutUser();
+                window.location.href = 'index.html';
+            });
+            
+            // Modal functionality
+            setupModals();
+        });
+        
+        // Setup modal functionality
+        function setupModals() {
+            const modals = document.querySelectorAll('.modal');
+            const closeButtons = document.querySelectorAll('.close-modal');
+            
+            // Close modals when clicking close button
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    modals.forEach(modal => modal.style.display = 'none');
+                });
+            });
+            
+            // Close modals when clicking outside
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Cancel edit button
+            document.getElementById('cancel-edit').addEventListener('click', function() {
+                document.getElementById('edit-registration-modal').style.display = 'none';
+            });
+            
+            // Cancel delete button
+            document.getElementById('cancel-delete').addEventListener('click', function() {
+                document.getElementById('delete-modal').style.display = 'none';
+            });
+            
+            // Confirm delete button
+            document.getElementById('confirm-delete').addEventListener('click', async function() {
+                if (currentRegistrationId) {
+                    const result = await deleteRegistration(currentRegistrationId);
+                    if (result.success) {
+                        alert('Application deleted successfully.');
+                        document.getElementById('delete-modal').style.display = 'none';
+                        await loadUserRegistrations(currentUser.uid);
+                    } else {
+                        alert('Error deleting application: ' + result.error);
+                    }
+                }
+            });
+            
+            // Edit form submission
+            document.getElementById('edit-registration-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await submitEditForm();
+            });
+        }
+        
+        // Load user registrations
+        async function loadUserRegistrations(userId) {
+            const registrationsList = document.getElementById('registrations-list');
+            const result = await getUserRegistrations(userId);
+            
+            if (result.success) {
+                const registrations = result.registrations;
+                
+                if (registrations.length === 0) {
+                    registrationsList.innerHTML = `
+                        <div class="no-registrations">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>No Applications Yet</h3>
+                            <p>You haven't submitted any program applications yet.</p>
+                            <a href="registration.html" class="btn" style="margin-top: 1rem;">Apply for a Program</a>
+                        </div>
+                    `;
+                } else {
+                    let html = '';
+                    
+                    registrations.forEach(registration => {
+                        const statusClass = `status-${registration.status}`;
+                        const submittedDate = new Date(registration.submittedAt).toLocaleDateString();
+                        const lastUpdated = new Date(registration.lastUpdated || registration.submittedAt).toLocaleDateString();
+                        
+                        html += `
+                            <div class="registration-card">
+                                <div class="registration-header">
+                                    <div>
+                                        <h4>${registration.program ? registration.program.charAt(0).toUpperCase() + registration.program.slice(1) : 'Program Application'}</h4>
+                                        <p><strong>Application ID:</strong> ${registration.id.substring(0, 8)}...</p>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div class="registration-status ${statusClass}">
+                                            ${registration.status.charAt(0).toUpperCase() + registration.status.slice(1)}
+                                        </div>
+                                        <div class="registration-actions">
+                                            <button type="button" class="action-btn view-btn" data-id="${registration.id}">
+                                                <i class="fas fa-eye"></i> View
+                                            </button>
+                                            <button type="button" class="action-btn edit-btn" data-id="${registration.id}">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </button>
+                                            <button type="button" class="action-btn delete-btn" data-id="${registration.id}">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="registration-details">
+                                    <div class="detail-item">
+                                        <div class="detail-label">Full Name</div>
+                                        <div class="detail-value">${registration.firstName} ${registration.lastName}</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">ID Number</div>
+                                        <div class="detail-value">${registration.idNumber}</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">Contact</div>
+                                        <div class="detail-value">${registration.phone}</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">Location</div>
+                                        <div class="detail-value">${registration.city}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="registration-timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">${submittedDate}</div>
+                                        <div class="timeline-event">Application Submitted</div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">${lastUpdated}</div>
+                                        <div class="timeline-event">Last Updated</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    registrationsList.innerHTML = html;
+                    
+                    // Add event listeners to action buttons
+                    document.querySelectorAll('.action-btn.view-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const registrationId = this.getAttribute('data-id');
+                            viewRegistration(registrationId);
+                        });
+                    });
+                    
+                    document.querySelectorAll('.action-btn.edit-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const registrationId = this.getAttribute('data-id');
+                            editRegistration(registrationId);
+                        });
+                    });
+                    
+                    document.querySelectorAll('.action-btn.delete-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const registrationId = this.getAttribute('data-id');
+                            confirmDelete(registrationId);
+                        });
+                    });
+                }
+            } else {
+                registrationsList.innerHTML = `
+                    <div class="error-message">
+                        Error loading applications: ${result.error}
+                    </div>
+                `;
+            }
+        }
+        
+        // View registration details
+        async function viewRegistration(registrationId) {
+            const result = await getRegistration(registrationId);
+            
+            if (result.success) {
+                const registration = result.registration;
+                const modalContent = document.getElementById('registration-modal-content');
+                const submittedDate = new Date(registration.submittedAt).toLocaleDateString();
+                const lastUpdated = new Date(registration.lastUpdated || registration.submittedAt).toLocaleDateString();
+                
+                modalContent.innerHTML = `
+                    <div class="registration-details">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <div>${registration.firstName}</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <div>${registration.lastName}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ID Number</label>
+                                <div>${registration.idNumber}</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <div>${registration.dob}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <div>${registration.gender}</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Disability Status</label>
+                                <div>${registration.disability || 'Not specified'}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email</label>
+                            <div>${registration.email}</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <div>${registration.phone}</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Alternate Phone</label>
+                                <div>${registration.altPhone || 'Not provided'}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Address</label>
+                            <div>${registration.address}</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <div>${registration.city}</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Postal Code</label>
+                                <div>${registration.postalCode}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Selected Program</label>
+                            <div>${registration.program ? registration.program.charAt(0).toUpperCase() + registration.program.slice(1) : 'Not specified'}</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Program Interest</label>
+                            <div>${registration.programInterest}</div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Education Level</label>
+                                <div>${registration.education}</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Employment Status</label>
+                                <div>${registration.employment}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Work Experience</label>
+                            <div>${registration.experience || 'Not provided'}</div>
+                        </div>
+                        
+                        <div class="registration-timeline">
+                            <h4>Application Timeline</h4>
+                            <div class="timeline-item">
+                                <div class="timeline-date">${submittedDate}</div>
+                                <div class="timeline-event">Application Submitted</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">${lastUpdated}</div>
+                                <div class="timeline-event">Last Updated</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('registration-modal').style.display = 'block';
+            } else {
+                alert('Error loading application details: ' + result.error);
+            }
+        }
+        
+        // Edit registration
+        async function editRegistration(registrationId) {
+            const result = await getRegistration(registrationId);
+            
+            if (result.success) {
+                const registration = result.registration;
+                currentRegistrationId = registrationId;
+                const editContent = document.getElementById('edit-registration-content');
+                
+                // Only allow editing if status is pending
+                if (registration.status !== 'pending') {
+                    alert('You can only edit applications that are still pending review.');
+                    return;
+                }
+                
+                editContent.innerHTML = `
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-user"></i>
+                            Personal Information
+                        </h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-firstName">First Name *</label>
+                                <input type="text" id="edit-firstName" value="${registration.firstName}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-lastName">Last Name *</label>
+                                <input type="text" id="edit-lastName" value="${registration.lastName}" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-idNumber">ID Number *</label>
+                                <input type="text" id="edit-idNumber" value="${registration.idNumber}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-dob">Date of Birth *</label>
+                                <input type="date" id="edit-dob" value="${registration.dob}" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-gender">Gender *</label>
+                                <select id="edit-gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male" ${registration.gender === 'male' ? 'selected' : ''}>Male</option>
+                                    <option value="female" ${registration.gender === 'female' ? 'selected' : ''}>Female</option>
+                                    <option value="other" ${registration.gender === 'other' ? 'selected' : ''}>Other</option>
+                                    <option value="prefer-not-to-say" ${registration.gender === 'prefer-not-to-say' ? 'selected' : ''}>Prefer not to say</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-disability">Disability Status</label>
+                                <select id="edit-disability">
+                                    <option value="">Select Option</option>
+                                    <option value="none" ${registration.disability === 'none' ? 'selected' : ''}>No Disability</option>
+                                    <option value="physical" ${registration.disability === 'physical' ? 'selected' : ''}>Physical Disability</option>
+                                    <option value="visual" ${registration.disability === 'visual' ? 'selected' : ''}>Visual Impairment</option>
+                                    <option value="hearing" ${registration.disability === 'hearing' ? 'selected' : ''}>Hearing Impairment</option>
+                                    <option value="other" ${registration.disability === 'other' ? 'selected' : ''}>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-address-book"></i>
+                            Contact Information
+                        </h3>
+                        <div class="form-group">
+                            <label for="edit-email">Email Address *</label>
+                            <input type="email" id="edit-email" value="${registration.email}" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-phone">Phone Number *</label>
+                                <input type="tel" id="edit-phone" value="${registration.phone}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-altPhone">Alternate Phone</label>
+                                <input type="tel" id="edit-altPhone" value="${registration.altPhone || ''}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-address">Residential Address *</label>
+                            <textarea id="edit-address" rows="3" required>${registration.address}</textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="edit-city">City/Town *</label>
+                                <input type="text" id="edit-city" value="${registration.city}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-postalCode">Postal Code *</label>
+                                <input type="text" id="edit-postalCode" value="${registration.postalCode}" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            Program Selection
+                        </h3>
+                        <div class="program-selection">
+                            <div class="program-option ${registration.program === 'carpentry' ? 'selected' : ''}">
+                                <input type="radio" id="edit-carpentry" name="edit-program" value="carpentry" ${registration.program === 'carpentry' ? 'checked' : ''}>
+                                <label for="edit-carpentry">
+                                    <i class="fas fa-hammer"></i>
+                                    Carpentry
+                                </label>
+                            </div>
+                            <div class="program-option ${registration.program === 'plumbing' ? 'selected' : ''}">
+                                <input type="radio" id="edit-plumbing" name="edit-program" value="plumbing" ${registration.program === 'plumbing' ? 'checked' : ''}>
+                                <label for="edit-plumbing">
+                                    <i class="fas fa-wrench"></i>
+                                    Plumbing
+                                </label>
+                            </div>
+                            <div class="program-option ${registration.program === 'sewing' ? 'selected' : ''}">
+                                <input type="radio" id="edit-sewing" name="edit-program" value="sewing" ${registration.program === 'sewing' ? 'checked' : ''}>
+                                <label for="edit-sewing">
+                                    <i class="fas fa-tshirt"></i>
+                                    Sewing & Tailoring
+                                </label>
+                            </div>
+                            <div class="program-option ${registration.program === 'business' ? 'selected' : ''}">
+                                <input type="radio" id="edit-business" name="edit-program" value="business" ${registration.program === 'business' ? 'checked' : ''}>
+                                <label for="edit-business">
+                                    <i class="fas fa-chart-pie"></i>
+                                    Business Management
+                                </label>
+                            </div>
+                            <div class="program-option ${registration.program === 'finance' ? 'selected' : ''}">
+                                <input type="radio" id="edit-finance" name="edit-program" value="finance" ${registration.program === 'finance' ? 'checked' : ''}>
+                                <label for="edit-finance">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    Financial Management
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-programInterest">Why are you interested in this program? *</label>
+                            <textarea id="edit-programInterest" rows="3" required>${registration.programInterest}</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-book"></i>
+                            Education & Experience
+                        </h3>
+                        <div class="form-group">
+                            <label for="edit-education">Highest Education Level *</label>
+                            <select id="edit-education" required>
+                                <option value="">Select Education Level</option>
+                                <option value="primary" ${registration.education === 'primary' ? 'selected' : ''}>Primary School</option>
+                                <option value="some-high" ${registration.education === 'some-high' ? 'selected' : ''}>Some High School</option>
+                                <option value="matric" ${registration.education === 'matric' ? 'selected' : ''}>Matric/Grade 12</option>
+                                <option value="certificate" ${registration.education === 'certificate' ? 'selected' : ''}>Certificate</option>
+                                <option value="diploma" ${registration.education === 'diploma' ? 'selected' : ''}>Diploma</option>
+                                <option value="degree" ${registration.education === 'degree' ? 'selected' : ''}>Degree</option>
+                                <option value="other" ${registration.education === 'other' ? 'selected' : ''}>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-employment">Current Employment Status *</label>
+                            <select id="edit-employment" required>
+                                <option value="">Select Status</option>
+                                <option value="unemployed" ${registration.employment === 'unemployed' ? 'selected' : ''}>Unemployed</option>
+                                <option value="employed" ${registration.employment === 'employed' ? 'selected' : ''}>Employed</option>
+                                <option value="self-employed" ${registration.employment === 'self-employed' ? 'selected' : ''}>Self-Employed</option>
+                                <option value="student" ${registration.employment === 'student' ? 'selected' : ''}>Student</option>
+                                <option value="other" ${registration.employment === 'other' ? 'selected' : ''}>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-experience">Previous Work Experience (if any)</label>
+                            <textarea id="edit-experience" rows="3">${registration.experience || ''}</textarea>
+                        </div>
+                    </div>
+                `;
+                
+                // Add program selection functionality
+                document.querySelectorAll('.program-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        document.querySelectorAll('.program-option').forEach(opt => opt.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+                
+                document.getElementById('edit-registration-modal').style.display = 'block';
+            } else {
+                alert('Error loading application for editing: ' + result.error);
+            }
+        }
+        
+        // Submit edit form
+        async function submitEditForm() {
+            const programSelected = document.querySelector('input[name="edit-program"]:checked');
+            if (!programSelected) {
+                alert('Please select a program.');
+                return;
+            }
+            
+            const updates = {
+                firstName: document.getElementById('edit-firstName').value,
+                lastName: document.getElementById('edit-lastName').value,
+                idNumber: document.getElementById('edit-idNumber').value,
+                dob: document.getElementById('edit-dob').value,
+                gender: document.getElementById('edit-gender').value,
+                disability: document.getElementById('edit-disability').value,
+                email: document.getElementById('edit-email').value,
+                phone: document.getElementById('edit-phone').value,
+                altPhone: document.getElementById('edit-altPhone').value,
+                address: document.getElementById('edit-address').value,
+                city: document.getElementById('edit-city').value,
+                postalCode: document.getElementById('edit-postalCode').value,
+                program: programSelected.value,
+                programInterest: document.getElementById('edit-programInterest').value,
+                education: document.getElementById('edit-education').value,
+                employment: document.getElementById('edit-employment').value,
+                experience: document.getElementById('edit-experience').value
+            };
+            
+            const result = await updateRegistration(currentRegistrationId, updates);
+            
+            if (result.success) {
+                alert('Application updated successfully!');
+                document.getElementById('edit-registration-modal').style.display = 'none';
+                await loadUserRegistrations(currentUser.uid);
+            } else {
+                alert('Error updating application: ' + result.error);
+            }
+        }
+        
+        // Confirm delete
+        function confirmDelete(registrationId) {
+            currentRegistrationId = registrationId;
+            document.getElementById('delete-modal').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

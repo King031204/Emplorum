@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Zinoju Skills NPO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for registration page */
+        .registration-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .form-section-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-section-title i {
+            font-size: 1.3rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+        
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background-color: #f5f5f5;
+        }
+        
+        .file-upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .file-upload-area p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-upload-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .uploaded-files {
+            margin-top: 1.5rem;
+        }
+        
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f0f0f0;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .uploaded-file-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .remove-file {
+            color: #ff4757;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+        }
+        
+        .program-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .program-option {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .program-option:hover {
+            border-color: var(--primary-light);
+            background-color: #f9f9f9;
+        }
+        
+        .program-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(186, 0, 178, 0.05);
+        }
+        
+        .program-option input {
+            display: none;
+        }
+        
+        .program-option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .program-option i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        .privacy-consent {
+            background-color: rgba(186, 0, 178, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .auth-required {
+            background-color: rgba(186, 0, 178, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-required h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Registration Success Styles */
+        .registration-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .registration-success-icon {
+            font-size: 3rem;
+            color: #155724;
+            margin-bottom: 1rem;
+        }
+        
+        .registration-success h3 {
+            color: #155724;
+            margin-bottom: 1rem;
+        }
+        
+        .registration-success-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .track-registration-btn {
+            background: linear-gradient(135deg, #6f42c1, #5a2d91);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .track-registration-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .new-application-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .new-application-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(186, 0, 178, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Progress Tracker */
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .progress-tracker::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .progress-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: -50%;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.completed:not(:last-child)::after {
+            background-color: var(--primary);
+        }
+        
+        .progress-step.active:not(:last-child)::after {
+            background-color: var(--primary);
+        }
+        
+        .progress-step-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.completed .progress-step-icon {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .progress-step.active .progress-step-icon {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .progress-step-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .progress-step.completed .progress-step-label {
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .progress-step.active .progress-step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Registration Tracking Section */
+        .registration-tracking-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .registration-tracking-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .registration-tracking-section p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .tracking-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .tracking-feature {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .tracking-feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .tracking-feature h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tracking-feature p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .quick-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.2rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            min-width: 150px;
+            justify-content: center;
+        }
+        
+        .quick-action-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+        
+        .quick-action-btn i {
+            font-size: 1.2rem;
+        }
+        
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% {
+                transform: translate3d(0, 0, 0);
+            }
+            40%, 43% {
+                transform: translate3d(0, -8px, 0);
+            }
+            70% {
+                transform: translate3d(0, -4px, 0);
+            }
+            90% {
+                transform: translate3d(0, -2px, 0);
+            }
+        }
+        
+        .bounce {
+            animation: bounce 1s ease infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .program-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .registration-success-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .track-registration-btn,
+            .new-application-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .progress-tracker {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .progress-tracker::before {
+                display: none;
+            }
+            
+            .progress-step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .progress-step {
+                flex-direction: row;
+                gap: 1rem;
+                text-align: left;
+            }
+            
+            .progress-step-icon {
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .quick-action-btn {
+                min-width: auto;
+                justify-content: flex-start;
+            }
+            
+            .tracking-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .registration-success {
+                padding: 1.5rem;
+            }
+            
+            .registration-success-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping logo-icon"></i>
+                <h1>Zinoju Skills</h1>
+            </div>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="registration.html" class="active">Register</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <!-- Authentication Links -->
+                    <li id="auth-links">
+                        <a href="login.html" id="login-link">Sign In</a>
+                        <a href="signup.html" id="signup-link">Sign Up</a>
+                        <a href="#" id="logout-link" style="display: none;">Logout</a>
+                        <a href="account.html" id="account-link" style="display: none;">My Account</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'); height: 50vh;">
+        <div class="hero-content">
+            <h2>Program Registration</h2>
+            <p>Join our skills training programs and start building your future</p>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Application Form</h2>
+            
+            <!-- Authentication Required Notice -->
+            <div class="auth-required" id="auth-required" style="display: none;">
+                <h3>Authentication Required</h3>
+                <p>You need to be logged in to submit a registration. Please sign in or create an account to continue.</p>
+                <div style="margin-top: 1.5rem;">
+                    <a href="login.html" class="btn" style="margin-right: 1rem;">Sign In</a>
+                    <a href="signup.html" class="btn" style="background-color: white; color: var(--primary); border: 2px solid var(--primary);">Create Account</a>
+                </div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Join Our Programs</h3>
+                    <p>Complete this registration form to apply for our skills training programs. Our team will review your application and contact you within 3-5 business days.</p>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">What You'll Need</h4>
+                        <p><i class="fas fa-id-card" style="margin-right: 10px; color: var(--primary);"></i> Valid ID Document</p>
+                        <p><i class="fas fa-graduation-cap" style="margin-right: 10px; color: var(--primary);"></i> Educational Certificates</p>
+                        <p><i class="fas fa-portrait" style="margin-right: 10px; color: var(--primary);"></i> Recent Photograph</p>
+                        <p><i class="fas fa-file-medical" style="margin-right: 10px; color: var(--primary);"></i> Medical Certificate (if applicable)</p>
+                    </div>
+                    
+                </div>
+                <div class="about-image">
+                    <div class="registration-form" id="registration-form-container">
+                        <form id="registration-form">
+                            <!-- Personal Information Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="fas fa-user"></i>
+                                    Personal Information
+                                </h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name *</label>
+                                        <input type="text" id="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name *</label>
+                                        <input type="text" id="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="idNumber">ID Number *</label>
+                                        <input type="text" id="idNumber" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dob">Date of Birth *</label>
+                                        <input type="date" id="dob" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="gender">Gender *</label>
+                                        <select id="gender" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                            <option value="prefer-not-to-say">Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="disability">Disability Status</label>
+                                        <select id="disability">
+                                            <option value="">Select Option</option>
+                                            <option value="none">No Disability</option>
+                                            <option value="physical">Physical Disability</option>
+                                            <option value="visual">Visual Impairment</option>
+                                            <option value="hearing">Hearing Impairment</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Information Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="fas fa-address-book"></i>
+                                    Contact Information
+                                </h3>
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="altPhone">Alternate Phone</label>
+                                        <input type="tel" id="altPhone">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="address">Residential Address *</label>
+                                    <textarea id="address" rows="3" required></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city">City/Town *</label>
+                                        <input type="text" id="city" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="postalCode">Postal Code *</label>
+                                        <input type="text" id="postalCode" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Program Selection Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    Program Selection
+                                </h3>
+                                <div class="program-selection">
+                                    <div class="program-option">
+                                        <input type="radio" id="carpentry" name="program" value="carpentry">
+                                        <label for="carpentry">
+                                            <i class="fas fa-hammer"></i>
+                                            Carpentry
+                                        </label>
+                                    </div>
+                                    <div class="program-option">
+                                        <input type="radio" id="plumbing" name="program" value="plumbing">
+                                        <label for="plumbing">
+                                            <i class="fas fa-wrench"></i>
+                                            Plumbing
+                                        </label>
+                                    </div>
+                                    <div class="program-option">
+                                        <input type="radio" id="sewing" name="program" value="sewing">
+                                        <label for="sewing">
+                                            <i class="fas fa-tshirt"></i>
+                                            Sewing & Tailoring
+                                        </label>
+                                    </div>
+                                    <div class="program-option">
+                                        <input type="radio" id="business" name="program" value="business">
+                                        <label for="business">
+                                            <i class="fas fa-chart-pie"></i>
+                                            Business Management
+                                        </label>
+                                    </div>
+                                    <div class="program-option">
+                                        <input type="radio" id="finance" name="program" value="finance">
+                                        <label for="finance">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                            Financial Management
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="programInterest">Why are you interested in this program? *</label>
+                                    <textarea id="programInterest" rows="3" required></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Education & Experience Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="fas fa-book"></i>
+                                    Education & Experience
+                                </h3>
+                                <div class="form-group">
+                                    <label for="education">Highest Education Level *</label>
+                                    <select id="education" required>
+                                        <option value="">Select Education Level</option>
+                                        <option value="primary">Primary School</option>
+                                        <option value="some-high">Some High School</option>
+                                        <option value="matric">Matric/Grade 12</option>
+                                        <option value="certificate">Certificate</option>
+                                        <option value="diploma">Diploma</option>
+                                        <option value="degree">Degree</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="employment">Current Employment Status *</label>
+                                    <select id="employment" required>
+                                        <option value="">Select Status</option>
+                                        <option value="unemployed">Unemployed</option>
+                                        <option value="employed">Employed</option>
+                                        <option value="self-employed">Self-Employed</option>
+                                        <option value="student">Student</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="experience">Previous Work Experience (if any)</label>
+                                    <textarea id="experience" rows="3"></textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Document Upload Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="fas fa-file-upload"></i>
+                                    Document Upload
+                                </h3>
+                                <p style="margin-bottom: 1.5rem; color: var(--gray);">
+                                    Please upload any relevant documents. Supported formats: PDF, JPG, PNG, DOC, DOCX (Max 10MB per file)
+                                </p>
+                                
+                                <div class="file-upload-area" id="fileDropArea">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <h4>Upload Your Documents</h4>
+                                    <p>Drag & drop files here or click to browse</p>
+                                    <label for="fileInput" class="file-upload-btn">Select Files</label>
+                                    <input type="file" id="fileInput" class="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                </div>
+                                
+                                <div class="uploaded-files" id="uploadedFiles">
+                                    <!-- Uploaded files will appear here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Privacy Consent Section -->
+                            <div class="privacy-consent">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="privacy" required>
+                                    <label for="privacy">I consent to the collection and processing of my personal data *</label>
+                                </div>
+                                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
+                                    By checking this box, you agree that Zinoju Skills NPO may collect, store, and process your personal information for the purpose of your application and program participation.
+                                </p>
+                            </div>
+                            
+                            <!-- Submission Button -->
+                            <button type="submit" class="btn" style="width: 100%; padding: 1rem; font-size: 1.2rem; margin-top: 2rem;">
+                                Submit Application
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Registration Success & Tracking Section -->
+            <div id="registration-success" style="display: none;">
+                <div class="registration-success">
+                    <div class="registration-success-icon">
+                        <i class="fas fa-check-circle bounce"></i>
+                    </div>
+                    <h3>Application Submitted Successfully!</h3>
+                    <p>Your application has been received and is now under review. You can track your application status and make updates if needed.</p>
+                    
+                    <div class="registration-success-actions">
+                        <a href="account.html" class="track-registration-btn">
+                            <i class="fas fa-chart-line"></i>
+                            Track My Application
+                        </a>
+                        <button type="button" class="new-application-btn" id="new-application-btn">
+                            <i class="fas fa-plus"></i>
+                            Submit Another Application
+                        </button>
+                    </div>
+                    
+                    <div class="progress-tracker" style="margin-top: 2rem;">
+                        <div class="progress-step completed">
+                            <div class="progress-step-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="progress-step-label">Application Submitted</span>
+                        </div>
+                        <div class="progress-step active">
+                            <div class="progress-step-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <span class="progress-step-label">Under Review</span>
+                        </div>
+                        <div class="progress-step">
+                            <div class="progress-step-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <span class="progress-step-label">Decision Made</span>
+                        </div>
+                        <div class="progress-step">
+                            <div class="progress-step-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <span class="progress-step-label">Enrollment</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="registration-tracking-section">
+                    <h3>Track Your Application</h3>
+                    <p>Monitor your application status, receive updates, and manage your registration all in one place.</p>
+                    
+                    <div class="tracking-features">
+                        <div class="tracking-feature">
+                            <div class="tracking-feature-icon">
+                                <i class="fas fa-binoculars"></i>
+                            </div>
+                            <h4>Real-time Status</h4>
+                            <p>See exactly where your application stands in the review process</p>
+                        </div>
+                        <div class="tracking-feature">
+                            <div class="tracking-feature-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <h4>Easy Updates</h4>
+                            <p>Make changes to your application before it's reviewed</p>
+                        </div>
+                        <div class="tracking-feature">
+                            <div class="tracking-feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h4>Notifications</h4>
+                            <p>Get notified when there are updates to your application</p>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <a href="account.html" class="quick-action-btn">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Go to Dashboard
+                        </a>
+                        <a href="programs.html" class="quick-action-btn">
+                            <i class="fas fa-graduation-cap"></i>
+                            Browse Programs
+                        </a>
+                        <a href="contact.html" class="quick-action-btn">
+                            <i class="fas fa-question-circle"></i>
+                            Get Help
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Zinoju Skills</h3>
+                <p>Empowering youth through skills training and development programs to combat unemployment and build sustainable livelihoods.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/zinojutradingcc/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/zinojutradingcc?igsh=MzVvdzlybWp3dDZ6"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@zinojutradingcc?_r=1&_t=ZS-910MFWtSKxg"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone"></i> +27 31 012 5094</p>
+                <p><i class="fas fa-envelope"></i> zkhaloli@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Office 3A, 169 King Dinuzulu Road, Durban North, South Africa</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Programs</a>
+                <a href="registration.html">Register</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Zinoju Skills NPO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="auth.js"></script>
+    <script src="script.js"></script>
+    <script type="module">
+        import { auth, createRegistration } from './auth.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { logoutUser } from './auth.js';
+        
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            const authRequired = document.getElementById('auth-required');
+            const registrationFormContainer = document.getElementById('registration-form-container');
+            const loginLink = document.getElementById('login-link');
+            const signupLink = document.getElementById('signup-link');
+            const logoutLink = document.getElementById('logout-link');
+            const accountLink = document.getElementById('account-link');
+            
+            if (user) {
+                // User is signed in, show form
+                authRequired.style.display = 'none';
+                registrationFormContainer.style.display = 'block';
+                
+                // Update navigation
+                if (loginLink) loginLink.style.display = 'none';
+                if (signupLink) signupLink.style.display = 'none';
+                if (logoutLink) logoutLink.style.display = 'block';
+                if (accountLink) accountLink.style.display = 'block';
+                
+                // Pre-fill email if available
+                const emailField = document.getElementById('email');
+                if (emailField && user.email) {
+                    emailField.value = user.email;
+                }
+            } else {
+                // User is signed out, show auth required message
+                authRequired.style.display = 'block';
+                registrationFormContainer.style.display = 'none';
+                
+                // Update navigation
+                if (loginLink) loginLink.style.display = 'block';
+                if (signupLink) signupLink.style.display = 'block';
+                if (logoutLink) logoutLink.style.display = 'none';
+                if (accountLink) accountLink.style.display = 'none';
+            }
+        });
+        
+        // Logout functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', async function(e) {
+                    e.preventDefault();
+                    await logoutUser();
+                    window.location.reload();
+                });
+            }
+        });
+        
+        // Registration Form Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const registrationForm = document.getElementById('registration-form');
+            const fileInput = document.getElementById('fileInput');
+            const fileDropArea = document.getElementById('fileDropArea');
+            const uploadedFilesContainer = document.getElementById('uploadedFiles');
+            const programOptions = document.querySelectorAll('.program-option');
+            
+            let uploadedFiles = [];
+            
+            // Program selection styling
+            programOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    programOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // File upload functionality
+            fileDropArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileDropArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                fileDropArea.style.borderColor = 'var(--primary)';
+                fileDropArea.style.backgroundColor = '#f0f0f0';
+            });
+            
+            fileDropArea.addEventListener('dragleave', function() {
+                fileDropArea.style.borderColor = '#ddd';
+                fileDropArea.style.backgroundColor = '#f9f9f9';
+            });
+            
+            fileDropArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                fileDropArea.style.borderColor = '#ddd';
+                fileDropArea.style.backgroundColor = '#f9f9f9';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    handleFiles(this.files);
+                }
+            });
+            
+            function handleFiles(files) {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    
+                    // Check file size (max 10MB)
+                    if (file.size > 10 * 1024 * 1024) {
+                        alert(`File ${file.name} is too large. Maximum size is 10MB.`);
+                        continue;
+                    }
+                    
+                    // Check file type
+                    const fileType = file.type;
+                    const fileExtension = file.name.split('.').pop().toLowerCase();
+                    const allowedTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                    const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'doc', 'docx'];
+                    
+                    if (!allowedTypes.includes(fileType) && !allowedExtensions.includes(fileExtension)) {
+                        alert(`File ${file.name} is not a supported format. Please upload PDF, JPG, PNG, DOC, or DOCX files.`);
+                        continue;
+                    }
+                    
+                    // Add to uploaded files
+                    uploadedFiles.push(file);
+                    displayUploadedFile(file);
+                }
+                
+                // Reset file input
+                fileInput.value = '';
+            }
+            
+            function displayUploadedFile(file) {
+                const fileElement = document.createElement('div');
+                fileElement.className = 'uploaded-file';
+                
+                // Determine file icon based on type
+                let fileIcon = 'fa-file';
+                if (file.type === 'application/pdf') {
+                    fileIcon = 'fa-file-pdf';
+                } else if (file.type.includes('image')) {
+                    fileIcon = 'fa-file-image';
+                } else if (file.type.includes('word') || file.name.endsWith('.doc') || file.name.endsWith('.docx')) {
+                    fileIcon = 'fa-file-word';
+                }
+                
+                fileElement.innerHTML = `
+                    <div class="uploaded-file-name">
+                        <i class="fas ${fileIcon}"></i>
+                        <span>${file.name}</span>
+                    </div>
+                    <button type="button" class="remove-file" data-filename="${file.name}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                uploadedFilesContainer.appendChild(fileElement);
+                
+                // Add remove functionality
+                const removeBtn = fileElement.querySelector('.remove-file');
+                removeBtn.addEventListener('click', function() {
+                    const filename = this.getAttribute('data-filename');
+                    uploadedFiles = uploadedFiles.filter(f => f.name !== filename);
+                    fileElement.remove();
+                });
+            }
+            
+            // Form submission
+            registrationForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const user = auth.currentUser;
+                if (!user) {
+                    alert('Please sign in to submit your application.');
+                    return;
+                }
+                
+                // Validate program selection
+                const programSelected = document.querySelector('input[name="program"]:checked');
+                if (!programSelected) {
+                    alert('Please select a program you wish to apply for.');
+                    return;
+                }
+                
+                // Validate privacy consent
+                const privacyConsent = document.getElementById('privacy').checked;
+                if (!privacyConsent) {
+                    alert('Please consent to the collection and processing of your personal data to continue.');
+                    return;
+                }
+                
+                // Collect form data
+                const registrationData = {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    idNumber: document.getElementById('idNumber').value,
+                    dob: document.getElementById('dob').value,
+                    gender: document.getElementById('gender').value,
+                    disability: document.getElementById('disability').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    altPhone: document.getElementById('altPhone').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    postalCode: document.getElementById('postalCode').value,
+                    program: programSelected.value,
+                    programInterest: document.getElementById('programInterest').value,
+                    education: document.getElementById('education').value,
+                    employment: document.getElementById('employment').value,
+                    experience: document.getElementById('experience').value,
+                    documents: uploadedFiles.map(file => file.name)
+                };
+                
+                // Submit registration
+                const result = await createRegistration(user.uid, registrationData);
+                
+                if (result.success) {
+                    // Show success section instead of alert
+                    document.getElementById('registration-form-container').style.display = 'none';
+                    document.getElementById('registration-success').style.display = 'block';
+                    
+                    // Scroll to success section
+                    document.getElementById('registration-success').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                    
+                    // Reset form for potential new application
+                    registrationForm.reset();
+                    uploadedFiles = [];
+                    uploadedFilesContainer.innerHTML = '';
+                    programOptions.forEach(opt => opt.classList.remove('selected'));
+                } else {
+                    alert('There was an error submitting your application. Please try again. Error: ' + result.error);
+                }
+            });
+            
+            // New Application Button Handler
+            const newApplicationBtn = document.getElementById('new-application-btn');
+            if (newApplicationBtn) {
+                newApplicationBtn.addEventListener('click', function() {
+                    document.getElementById('registration-success').style.display = 'none';
+                    document.getElementById('registration-form-container').style.display = 'block';
+                    
+                    // Scroll to form
+                    document.getElementById('registration-form-container').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

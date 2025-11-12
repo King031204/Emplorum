@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Zinoju Skills NPO</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-container {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-header h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-form {
+            margin-top: 2rem;
+        }
+        
+        .auth-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .auth-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background-color: #ffebee;
+            color: var(--danger);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .success-message {
+            background-color: #e8f5e8;
+            color: var(--success);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .auth-container {
+                margin: 80px 1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping logo-icon"></i>
+                <h1>Zinoju Skills</h1>
+            </div>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="registration.html">Register</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <!-- Authentication Links -->
+                    <li id="auth-links">
+                        <a href="login.html" id="login-link">Sign In</a>
+                        <a href="signup.html" id="signup-link">Sign Up</a>
+                        <a href="#" id="logout-link" style="display: none;">Logout</a>
+                        <a href="account.html" id="account-link" style="display: none;">My Account</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section>
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2>Sign In to Your Account</h2>
+                    <p>Access your Zinoju Skills dashboard</p>
+                </div>
+                
+                <div class="error-message" id="error-message"></div>
+                <div class="success-message" id="success-message"></div>
+                
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1.5rem;">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="auth-links">
+                    <p><a href="#" style="color: var(--primary);">Forgot your password?</a></p>
+                    <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Zinoju Skills</h3>
+                <p>Empowering youth through skills training and development programs to combat unemployment and build sustainable livelihoods.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/zinojutradingcc/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/zinojutradingcc?igsh=MzVvdzlybWp3dDZ6"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@zinojutradingcc?_r=1&_t=ZS-910MFWtSKxg"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone"></i> +27 31 012 5094</p>
+                <p><i class="fas fa-envelope"></i> zkhaloli@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Office 3A, 169 King Dinuzulu Road, Durban North, South Africa</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programs.html">Programs</a>
+                <a href="registration.html">Register</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Zinoju Skills NPO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="auth.js"></script>
+    <script src="script.js"></script>
+    <script type="module">
+        import { loginUser } from './auth.js';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login-form');
+            const errorMessage = document.getElementById('error-message');
+            const successMessage = document.getElementById('success-message');
+            
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Reset messages
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+                
+                // Get form values
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Show loading state
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Signing In...';
+                submitBtn.disabled = true;
+                
+                // Login user
+                const result = await loginUser(email, password);
+                
+                if (result.success) {
+                    showSuccess('Login successful! Redirecting to your dashboard...');
+                    
+                    // Redirect to account page after a short delay
+                    setTimeout(() => {
+                        window.location.href = 'account.html';
+                    }, 1500);
+                } else {
+                    showError(result.error);
+                    
+                    // Reset button
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+            
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+            }
+            
+            function showSuccess(message) {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
